@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News - TTF+Funda Telegram Signal Copier</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='grad' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:%2332CD32;stop-opacity:1' /><stop offset='100%' style='stop-color:%2300BFFF;stop-opacity:1' /></linearGradient></defs><rect width='100' height='100' fill='%230B1523' rx='15'/><circle cx='50' cy='35' r='8' fill='url(%23grad)'/><path d='M35 50 L50 60 L65 50' stroke='url(%23grad)' stroke-width='3' fill='none' stroke-linecap='round'/><path d='M35 65 L65 65' stroke='url(%23grad)' stroke-width='3' stroke-linecap='round'/></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, .headline {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Custom color variables */
+        :root {
+            --navy: #0B1523;
+            --slate: #1E2837;
+            --lime: #32CD32;
+            --electric-blue: #00BFFF;
+            --light-gray: #E8EAED;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0B1523 0%, #1E2837 100%);
+            color: #E8EAED;
+            min-height: 100vh;
+        }
+
+        /* Glassmorphism effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+        }
+
+        /* Lime green button */
+        .btn-lime {
+            background-color: #32CD32;
+            color: #000;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-lime:hover {
+            background-color: #28b024;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(50, 205, 50, 0.3);
+        }
+
+        /* Electric blue accent */
+        .accent-blue {
+            color: #00BFFF;
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #32CD32 0%, #00BFFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* News feed item style - Financial Juice inspired */
+        .news-item {
+            display: flex;
+            gap: 12px;
+            padding: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .news-item:hover {
+            background: rgba(50, 205, 50, 0.05);
+            border-left: 3px solid #32CD32;
+            padding-left: 13px;
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+        }
+
+        .news-icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #32CD32 0%, #00BFFF 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: #0B1523;
+        }
+
+        .news-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .news-title {
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.4;
+            color: #E8EAED;
+        }
+
+        .news-item:hover .news-title {
+            color: #32CD32;
+        }
+
+        .news-excerpt {
+            font-size: 13px;
+            line-height: 1.4;
+            color: #9CA3AF;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-meta {
+            font-size: 11px;
+            color: #6B7280;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .news-time {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Category filters - Financial Juice style */
+        .category-filters {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 16px 0;
+            margin-bottom: 24px;
+            scroll-behavior: smooth;
+        }
+
+        .category-filters::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .category-filters::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+        }
+
+        .category-filters::-webkit-scrollbar-thumb {
+            background: rgba(50, 205, 50, 0.3);
+            border-radius: 3px;
+        }
+
+        .category-btn {
+            padding: 8px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: #9CA3AF;
+            border-radius: 20px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .category-btn:hover {
+            background: rgba(50, 205, 50, 0.15);
+            border-color: #32CD32;
+            color: #32CD32;
+        }
+
+        .category-btn.active {
+            background: #32CD32;
+            border-color: #32CD32;
+            color: #0B1523;
+            font-weight: 600;
+        }
+
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+        }
+
+        .spinner {
+            border: 4px solid rgba(50, 205, 50, 0.2);
+            border-top: 4px solid #32CD32;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: rgba(255, 59, 48, 0.1);
+            border: 1px solid #ff3b30;
+            color: #ff9999;
+            padding: 16px;
+            border-radius: 8px;
+            margin: 20px;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-black bg-opacity-50 backdrop-blur-md sticky top-0 z-50 border-b border-gray-700">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold gradient-text">TTF+Funda</a>
+            <div class="flex gap-6">
+                <a href="index.html" class="hover:accent-blue transition-colors">Home</a>
+                <a href="pricing.html" class="hover:accent-blue transition-colors">Pricing</a>
+                <a href="news.html" class="accent-blue font-semibold">News</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="pt-16 px-4">
+        <div class="container mx-auto">
+            <h1 class="text-5xl font-bold mb-4 gradient-text">Financial News Feed</h1>
+            <p class="text-gray-400 text-lg">Market, Stocks, Gold, Forex, USD, Fed, Bitcoin & Macro Economics</p>
+            
+            <!-- Category Filters -->
+            <div class="category-filters" id="categoryFilters">
+                <button class="category-btn active" onclick="filterByCategory('all', this)">All News</button>
+                <button class="category-btn" onclick="filterByCategory('stocks', this)">Stocks</button>
+                <button class="category-btn" onclick="filterByCategory('gold', this)">Gold & Metals</button>
+                <button class="category-btn" onclick="filterByCategory('forex', this)">Forex</button>
+                <button class="category-btn" onclick="filterByCategory('crypto', this)">Crypto</button>
+                <button class="category-btn" onclick="filterByCategory('fed', this)">Fed & Bonds</button>
+                <button class="category-btn" onclick="filterByCategory('commodities', this)">Commodities</button>
+                <button class="category-btn" onclick="filterByCategory('economy', this)">Economy</button>
+                <button class="category-btn" onclick="filterByCategory('trump', this)">Trump</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Feed -->
+    <section class="py-12 px-4">
+        <div class="container mx-auto">
+            <!-- Loading spinner -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+            </div>
+
+            <!-- Error message -->
+            <div id="error" class="error-message hidden"></div>
+
+            <!-- News List -->
+            <div id="newsGrid" class="glass rounded-lg overflow-hidden">
+                <!-- News items will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-700 mt-16 py-8 px-4">
+        <div class="container mx-auto text-center text-gray-400">
+            <p>&copy; 2026 TTF+Funda. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const API_KEY = '5c8005db14324d1f89b67cda80cc14e7';
+        const API_BASE = 'https://newsapi.org/v2/everything';
+        
+        // Category keywords mapping
+        const CATEGORIES = {
+            all: ['market', 'stocks', 'gold', 'metals', 'forex', 'usd', 'fed', 'trump', 'bitcoin', 'crypto', 'economy', 'earnings', 'trading', 'bonds', 'commodities', 'currency', 'inflation', 'interest rates'],
+            stocks: ['stocks', 'stock market', 'equity', 'equities', 'dow', 'nasdaq', 'sp500'],
+            gold: ['gold', 'metals', 'silver', 'copper', 'precious metals', 'commodities'],
+            forex: ['forex', 'currency', 'pound', 'euro', 'yen', 'exchange rate'],
+            crypto: ['bitcoin', 'ethereum', 'crypto', 'cryptocurrency', 'blockchain', 'web3'],
+            fed: ['fed', 'federal reserve', 'interest rate', 'bonds', 'treasury', 'inflation'],
+            commodities: ['oil', 'gas', 'commodities', 'barrel', 'energy'],
+            economy: ['economy', 'economic', 'gdp', 'inflation', 'recession', 'macro'],
+            trump: ['trump', 'administration', 'white house', 'tariff']
+        };
+
+        let currentCategory = 'all';
+
+        // Load news on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNews('all');
+        });
+
+        function filterByCategory(category, button) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            // Add active class to clicked button
+            button.classList.add('active');
+            
+            currentCategory = category;
+            loadNews(category);
+        }
+
+        async function loadNews(category) {
+            const loading = document.getElementById('loading');
+            const error = document.getElementById('error');
+            const newsGrid = document.getElementById('newsGrid');
+
+            // Show loading, hide error
+            loading.classList.remove('hidden');
+            error.classList.add('hidden');
+            newsGrid.innerHTML = '';
+
+            try {
+                // Create search query based on category
+                const keywords = CATEGORIES[category] || CATEGORIES.all;
+                const searchQuery = keywords.join(' OR ');
+                
+                const url = `${API_BASE}?q=${encodeURIComponent(searchQuery)}&sources=bloomberg,reuters,crypto-coins-news,fox-news,the-wall-street-journal,usa-today&sortBy=publishedAt&language=en&pageSize=100&apiKey=${API_KEY}`;
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+
+                if (data.status !== 'ok') {
+                    throw new Error(data.message || 'Failed to fetch news');
+                }
+
+                if (!data.articles || data.articles.length === 0) {
+                    error.textContent = 'No financial news articles found for this category.';
+                    error.classList.remove('hidden');
+                    loading.classList.add('hidden');
+                    return;
+                }
+
+                // Filter articles to ensure they match category
+                const filteredArticles = data.articles.filter(article => {
+                    const text = (article.title + ' ' + article.description).toLowerCase();
+                    return keywords.some(keyword => text.includes(keyword));
+                }).slice(0, 50);
+
+                if (filteredArticles.length === 0) {
+                    error.textContent = 'No articles found matching this category.';
+                    error.classList.remove('hidden');
+                    loading.classList.add('hidden');
+                    return;
+                }
+
+                // Render news items
+                displayNews(filteredArticles);
+                loading.classList.add('hidden');
+
+            } catch (err) {
+                console.error('Error fetching news:', err);
+                error.textContent = `Error: ${err.message}. Please try again later.`;
+                error.classList.remove('hidden');
+                loading.classList.add('hidden');
+            }
+        }
+
+        function displayNews(articles) {
+            const newsGrid = document.getElementById('newsGrid');
+            newsGrid.innerHTML = '';
+
+            articles.forEach(article => {
+                const newsItem = document.createElement('a');
+                newsItem.href = article.url;
+                newsItem.target = '_blank';
+                newsItem.rel = 'noopener noreferrer';
+                newsItem.className = 'news-item no-underline block';
+
+                const title = article.title || 'Untitled';
+                const description = article.description || 'No description available';
+                const publishedAt = new Date(article.publishedAt).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+
+                // Get first letter of source for icon
+                const source = article.source?.name || 'News';
+                const iconLetter = source.charAt(0).toUpperCase();
+
+                newsItem.innerHTML = `
+                    <div class="news-icon">${iconLetter}</div>
+                    <div class="news-content">
+                        <div class="news-title">${title}</div>
+                        <div class="news-excerpt">${description}</div>
+                        <div class="news-meta">
+                            <span class="news-source">${source}</span>
+                            <span class="news-time">
+                                <span>${publishedAt}</span>
+                            </span>
+                        </div>
+                    </div>
+                `;
+
+                newsGrid.appendChild(newsItem);
+            });
+        }
+
+        function getTimeAgo(date) {
+            const now = new Date();
+            const seconds = Math.floor((now - date) / 1000);
+            
+            const intervals = {
+                year: 31536000,
+                month: 2592000,
+                week: 604800,
+                day: 86400,
+                hour: 3600,
+                minute: 60
+            };
+
+            for (const [name, secondsInInterval] of Object.entries(intervals)) {
+                const interval = Math.floor(seconds / secondsInInterval);
+                if (interval >= 1) {
+                    return `${interval}${name.charAt(0)} ago`;
+                }
+            }
+            return 'just now';
+        }
+    </script>
+</body>
+</html>
